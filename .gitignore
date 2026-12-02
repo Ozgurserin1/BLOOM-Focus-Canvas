@@ -1,6 +1,7 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
-# dependencies
+# BLOOM - GitHub ignore rules
+
+# Dependencies
 node_modules/
 
 # Expo
@@ -21,7 +22,7 @@ expo-env.d.ts
 # Metro
 .metro-health-check*
 
-# debug
+# Debug
 npm-debug.*
 yarn-debug.*
 yarn-error.*
@@ -30,12 +31,35 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# Environment and private files
+.env
+.env.*
+!.env.example
 
-# typescript
+# TypeScript
 *.tsbuildinfo
 
-# generated native folders
-/ios
-/android
+# Generated native folders
+/ios/
+/android/
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Obsolete Python server
+neon_server.py
+
+# Local working backups
+OfflinePhotoTracer_V2_Backup.js
+OfflinePhotoTracer_v3_Working_Backup.js
+OfflinePhotoTracer_V3_Working_Backup.js
+
+# Old icon versions
+assets/*-old.png
+assets/*_old.png
+
+# Local temporary files
+*.tmp
+*.bak
