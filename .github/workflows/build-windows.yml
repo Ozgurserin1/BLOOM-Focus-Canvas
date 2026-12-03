@@ -1,0 +1,35 @@
+name: Build BLOOM Windows Desktop (Rebuilt)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install packages and create updated lockfile
+        run: npm install --no-audit --no-fund
+      - name: Test local desktop web server
+        run: npm run test:desktop
+      - name: Build web files
+        run: npm run export:web
+      - name: Check web bundle exists
+        shell: pwsh
+        run: |
+          if (!(Test-Path dist/index.html)) { throw 'Missing dist/index.html' }
+          $html = Get-Content dist/index.html -Raw
+          if ($html -match 'src="/[_a-zA-Z]') { Write-Host 'Absolute URL(s) detected; loopback server supports them.' }
+      - name: Package independent Windows installer
+        run: npm run build:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Save executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BLOOM-Windows-Rebuilt-v1.1.0
+          path: release/*.exe
+          if-no-files-found: error
