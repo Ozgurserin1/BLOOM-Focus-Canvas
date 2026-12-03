@@ -1349,7 +1349,14 @@ export default function App() {
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[
+          styles.content,
+          Platform.OS === 'web' && {
+            // Fill the portrait desktop window without leaving an empty strip
+            // below the Duration controls. Keep mobile layout unchanged.
+            minHeight: Math.max(0, height - 78),
+          },
+        ]}
         showsVerticalScrollIndicator={false}
         contentInsetAdjustmentBehavior="never"
       >
@@ -1855,6 +1862,9 @@ const styles = StyleSheet.create({
   artTouchArea: {
     alignItems: 'center',
     justifyContent: 'center',
+    // The artwork occupies spare vertical room in the desktop window.
+    // This anchors the controls towards the bottom without changing their size.
+    flexGrow: Platform.OS === 'web' ? 1 : 0,
   },
 
   expandHint: {
