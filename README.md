@@ -1,5 +1,7 @@
 # BLOOM – Focus Canvas
 
+![BLOOM – Focus Becomes Art](BLOOM_%20Focus%20Becomes%20Art%20Showcase.png)
+
 ### Focus Becomes Art
 
 **BLOOM** is an original focus and productivity application that transforms concentration time into evolving neon artwork.
